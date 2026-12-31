@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Nuestro 3.er aniversario</title>
+  <style>
+    :root {
+      --bg: #0c0b10;
+      --bg-card: #181622;
+      --accent: #ff5ca8;
+      --accent-dark: #d63d86;
+      --text: #f7f6fb;
+      --muted: #b8b3cc;
+      --border: #2e2a40;
+      --page-bg:
+        linear-gradient(180deg, rgba(12, 11, 16, 0.72) 0%, rgba(12, 11, 16, 0.90) 100%),
+        url("minecraft.jpeg");
+      --page-bg-size: cover;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--page-bg);
+      background-size: var(--page-bg-size);
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(20, 18, 28, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 92, 168, 0.16);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: 1.65rem; margin: 6px 0 10px; line-height: 1.25; }
+    h2 { font-size: 1.35rem; margin: 6px 0 8px; }
+    p { color: var(--muted); line-height: 1.55; margin: 0 0 16px; font-size: 0.96rem; }
+
+    .btn-primary {
+      width: 100%;
+      max-width: 240px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #14110a;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 92, 168, 0.30);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); background: var(--accent-dark); }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .watermark-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .watermark-img {
+      height: 56px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .watermark-fallback {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .btn-music,
+    .btn-back {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-back {
+      border-color: rgba(255, 92, 168, 0.5);
+      color: var(--accent);
+    }
+    .btn-music:active,
+    .btn-back:active { transform: scale(0.96); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 8px;
+    }
+
+    .tile-img-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+
+    .tile-img-btn img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .tile-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding-bottom: 2px;
+    }
+
+    .tile-img-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 92, 168, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .tile-img-btn:active { transform: scale(0.95); }
+
+    .tile-fallback {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      background: #232033;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 6px;
+      text-align: center;
+    }
+
+    .section-view { text-align: left; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title { margin: 0; font-size: 1.15rem; }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      max-height: 68dvh;
+      overflow-y: auto;
+    }
+
+    .song-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .song-item:last-child { border-bottom: none; }
+
+    .song-cover {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #12101a;
+    }
+
+    .song-cover-fallback {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px dashed var(--border);
+      background: #12101a;
+      color: var(--muted);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .song-meta { min-width: 0; flex: 1; }
+    .song-title { font-weight: 700; color: var(--text); font-size: 0.95rem; }
+    .song-artist { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 12px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #14110a;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .collage-slot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #12101a;
+      border: 1px solid var(--border);
+      padding: 0;
+      cursor: pointer;
+      display: block;
+    }
+
+    .collage-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .collage-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 12, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .lightbox-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 62dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0e0c14;
+      display: block;
+    }
+
+    .lightbox-caption {
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .letter-text { white-space: pre-line; color: var(--text); line-height: 1.65; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section id="intro">
+      <div class="badge" id="intro-badge">3 años juntos</div>
+      <h1 id="intro-title">Hola, mi amor</h1>
+      <p id="intro-subtitle">Preparé algo especial por nuestro aniversario. ¿Quieres verlo?</p>
+      <button type="button" class="btn-primary" id="btn-yes">Sí</button>
+    </section>
+
+    <section id="hub" class="hidden">
+      <div class="top-bar">
+        <div class="watermark-wrap" id="watermark-wrap"></div>
+        <button type="button" class="btn-music" id="btn-music">▶ Música</button>
+      </div>
+
+      <div id="menu-screen">
+        <h2 id="hub-title">¡Feliz 3.er aniversario!</h2>
+        <p id="hub-subtitle">Toca una imagen para abrir su apartado:</p>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+
+      <div id="section-screen" class="section-view hidden">
+        <div class="section-header">
+          <h3 id="section-title" class="section-title">Apartado</h3>
+          <button type="button" class="btn-back" id="btn-back">← Volver</button>
+        </div>
+        <div id="panel" class="panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <button type="button" class="btn-back" id="lightbox-close" style="width:100%;">Cerrar</button>
+    </div>
+  </div>
+
+  <audio id="bg-music" loop></audio>
+
+  <script>
+    const CONFIG = {
+      introBadge: "3 años juntos!!",
+      introTitle: "Hola, mi muñequita linda 😽",
+      introSubtitle: "Prepare algo para ti. Espero que te guste tu sorpresa <3",
+      buttonText: "Te amo ❤️",
+
+      watermarkImage: "marca.jpg",
+      watermarkAlt: "Marca de agua",
+
+      hubTitle: "¡Feliz 3.er aniversario!",
+      hubSubtitle: "Toca una imagen para abrir la sorpesa❤️:",
+      backButtonText: "← Volver",
+
+      musicFile: "musica.mp3",
+
+      tiles: [
+        { tab: "playlist", label: "Tu Playlist <3", image: "playlist.jpg" },
+        { tab: "photos",   label: "Nuestro Año 😺",    image: "fotos.jpg" },
+        { tab: "letter",   label: "Tu Carta 🩷",    image: "carta.jpg" }
+      ],
+
+      youtubePlaylistUrl: "https://youtube.com/playlist?list=PLbWs1mJW10iI&si=WjdxAEIXT2-D8hLE",
+      playlistButtonText: "Abrir playlist en YouTube",
+      songs: [
+        { title: "Glow", artist: "Vacations", cover: "glow.jpg" },
+        { title: "Pagina Blanca", artist: "Los Panchos", cover: "pagina blanca.jpg" },
+        { title: "Lunares", artist: "Los Vaguens", cover: "lunares.jpg" }
+      ],
+
+      photos: [
+        { file: "foto1.jpg",  caption: "Te queda hermoso ese gorro. Mi mente no logra entender como eres tan hermosa con todo lo que te pongas, pero mi corazon si lo hace." },
+        { file: "foto2.jpg",  caption: "El Mike siendo un hambreado como siempre." },
+        { file: "foto3.jpg",  caption: "Tu manga de Dungeon Meshi." },
+        { file: "foto4.jpg",  caption: "Leaterface se estaba masturbando cuando se le cayo su motosierra encima de su polla..." },
+        { file: "foto5.jpg",  caption: "Yo dandole un besucon al atreus." },
+        { file: "foto6.jpg",  caption: "Una foto que Maia me paso que guardo con mucho cariño." },
+        { file: "foto7.jpg",  caption: "Nosotrosh jugando dbd." },
+        { file: "foto8.jpg",  caption: "Nuestra hermosa familia tradicional panista." },
+        { file: "foto9.jpg",  caption: "Yo farmeando mucha aura en lugar de ayudar con la bandera." },
+        { file: "foto10.jpg", caption: "Yo bien pinche jeton por que me levante temprano." },
+        { file: "foto11.jpg", caption: "Nosotrosh bien acostados." },
+        { file: "foto12.jpg", caption: "La gata mañosa" }
+      ],
+
+      letterTitle: "Feliz 3.er aniversario, princesita <3",
+      letterText: `Hoy cumplimos 3 años de novios y este año cumplimos 6 de conocernos; no podría estar más que feliz de haber podido compartir todo este tiempo a tu lado. A estas alturas estoy más que seguro de que, si me regresaran en el tiempo al inicio de mi vida, volvería a hacer todo de nuevo sin cambiar ni una sola cosa, porque todas mis acciones me llevaron a ti. Es por eso que te elegiría a ti por encima de mí en esta y en todas las vidas posibles donde me encuentre contigo. Voy a amarte siempre, porque eso es lo único que mi corazón ha sabido hacer desde que llegaste a mi vida.
+Desde entonces supe lo que era vivir de verdad: aprendí lo que era el amor, lo que es compartir momentos lindos y lo que es sentirse tranquilo sabiendo que mi amor es correspondido. Gracias por eso, mi solecito, que iluminas todos mis días aunque estén nublados. Me encanta que a tu lado puedo mostrarme como soy en verdad y que tú nunca me juzgarás; es por eso que eres perfecta y nadie se puede comparar contigo en ningún aspecto, ni en lo físico ni en lo emocional. Eres única y como tú no va a existir otra; tú tienes mi corazón completo y no dejaste espacio para nadie más. Por eso, si alguna vez dudas de lo que realmente significas para mí, recuerda que mi corazón solo late por ti. Te amo tanto, muñequita, y mientras siga latiendo siempre desearé verte feliz, porque para mí eres mi lugar especial, mi paz y todo lo bueno que tengo en la vida. Mi mayor deseo es seguir compartiendo mi vida y los años contigo, flanecito. Feliz año, chaparrita 😽
+
+-Tu caramelo`
+    };
+
+    function escapeText(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const intro = document.getElementById("intro");
+      const hub = document.getElementById("hub");
+      const btnYes = document.getElementById("btn-yes");
+      const btnBack = document.getElementById("btn-back");
+      const menuGrid = document.getElementById("menu-grid");
+      const menuScreen = document.getElementById("menu-screen");
+      const sectionScreen = document.getElementById("section-screen");
+      const sectionTitle = document.getElementById("section-title");
+      const panel = document.getElementById("panel");
+      const audio = document.getElementById("bg-music");
+      const btnMusic = document.getElementById("btn-music");
+      const watermarkWrap = document.getElementById("watermark-wrap");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      document.getElementById("intro-badge").textContent = CONFIG.introBadge;
+      document.getElementById("intro-title").textContent = CONFIG.introTitle;
+      document.getElementById("intro-subtitle").textContent = CONFIG.introSubtitle;
+      btnYes.textContent = CONFIG.buttonText;
+      document.getElementById("hub-title").textContent = CONFIG.hubTitle;
+      document.getElementById("hub-subtitle").textContent = CONFIG.hubSubtitle;
+      btnBack.textContent = CONFIG.backButtonText;
+
+      if (CONFIG.watermarkImage) {
+        const wmImg = document.createElement("img");
+        wmImg.src = CONFIG.watermarkImage;
+        wmImg.alt = CONFIG.watermarkAlt;
+        wmImg.className = "watermark-img";
+        wmImg.addEventListener("error", () => {
+          const fb = document.createElement("span");
+          fb.className = "watermark-fallback";
+          fb.textContent = CONFIG.watermarkImage;
+          wmImg.replaceWith(fb);
+        });
+        watermarkWrap.appendChild(wmImg);
+      }
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || "Foto";
+        lightboxCaption.textContent = caption || "";
+        lightbox.classList.remove("hidden");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add("hidden");
+        lightboxImg.src = "";
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      function openSection(tab, label) {
+        menuScreen.classList.add("hidden");
+        sectionScreen.classList.remove("hidden");
+        sectionTitle.textContent = label || "Apartado";
+        panel.scrollTop = 0;
+
+        if (tab === "playlist") {
+          panel.innerHTML = "";
+          const listWrap = document.createElement("div");
+
+          CONFIG.songs.forEach((s) => {
+            const item = document.createElement("div");
+            item.className = "song-item";
+
+            if (s.cover) {
+              const cover = document.createElement("img");
+              cover.src = s.cover;
+              cover.alt = s.title;
+              cover.className = "song-cover";
+              cover.addEventListener("error", () => {
+                const fb = document.createElement("div");
+                fb.className = "song-cover-fallback";
+                fb.textContent = "♪";
+                cover.replaceWith(fb);
+              });
+              item.appendChild(cover);
+            } else {
+              const fb = document.createElement("div");
+              fb.className = "song-cover-fallback";
+              fb.textContent = "♪";
+              item.appendChild(fb);
+            }
+
+            const meta = document.createElement("div");
+            meta.className = "song-meta";
+            meta.innerHTML = `<div class="song-title">${escapeText(s.title)}</div><div class="song-artist">${escapeText(s.artist)}</div>`;
+            item.appendChild(meta);
+            listWrap.appendChild(item);
+          });
+
+          const link = document.createElement("a");
+          link.className = "btn-link";
+          link.href = CONFIG.youtubePlaylistUrl;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = CONFIG.playlistButtonText;
+
+          panel.append(listWrap, link);
+        } else if (tab === "photos") {
+          panel.innerHTML = "";
+          const grid = document.createElement("div");
+          grid.className = "collage-grid";
+
+          const slots = CONFIG.photos.slice(0, 12);
+          while (slots.length < 12) {
+            slots.push({ file: `foto${slots.length + 1}.jpg`, caption: `Recuerdo ${slots.length + 1}` });
+          }
+
+          slots.forEach((p, idx) => {
+            const slotBtn = document.createElement("button");
+            slotBtn.type = "button";
+            slotBtn.className = "collage-slot";
+
+            const img = document.createElement("img");
+            img.src = p.file;
+            img.alt = p.caption || `Foto ${idx + 1}`;
+            img.addEventListener("error", () => {
+              slotBtn.innerHTML = `<div class="collage-fallback"><strong>#${idx + 1}</strong><span>${escapeText(p.file)}</span></div>`;
+              slotBtn.disabled = true;
+            });
+
+            slotBtn.appendChild(img);
+            slotBtn.addEventListener("click", () => openLightbox(p.file, p.caption));
+            grid.appendChild(slotBtn);
+          });
+
+          panel.appendChild(grid);
+        } else if (tab === "letter") {
+          panel.innerHTML = `
+            <h4 style="margin-top:0;">${escapeText(CONFIG.letterTitle)}</h4>
+            <div class="letter-text">${escapeText(CONFIG.letterText)}</div>
+          `;
+        }
+      }
+
+      function backToMenu() {
+        panel.innerHTML = "";
+        sectionScreen.classList.add("hidden");
+        menuScreen.classList.remove("hidden");
+      }
+
+      CONFIG.tiles.forEach((tile) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tile-img-btn";
+        btn.dataset.tab = tile.tab;
+
+        const img = document.createElement("img");
+        img.src = tile.image;
+        img.alt = tile.label;
+        img.addEventListener("error", () => {
+          const fb = document.createElement("div");
+          fb.className = "tile-fallback";
+          fb.textContent = `Pon ${tile.image}`;
+          img.replaceWith(fb);
+        });
+
+        const label = document.createElement("span");
+        label.className = "tile-label";
+        label.textContent = tile.label;
+
+        btn.append(img, label);
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tile-img-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          openSection(tile.tab, tile.label);
+        });
+
+        menuGrid.appendChild(btn);
+      });
+
+      if (CONFIG.musicFile) {
+        audio.src = CONFIG.musicFile;
+      } else {
+        btnMusic.classList.add("hidden");
+      }
+
+      let isPlaying = false;
+      btnMusic.addEventListener("click", async () => {
+        try {
+          if (isPlaying) {
+            audio.pause();
+            btnMusic.textContent = "▶ Música";
+            isPlaying = false;
+          } else {
+            await audio.play();
+            btnMusic.textContent = "⏸ Pausar";
+            isPlaying = true;
+          }
+        } catch (e) {
+          btnMusic.textContent = "Sin audio";
+        }
+      });
+
+      btnBack.addEventListener("click", backToMenu);
+
+      btnYes.addEventListener("click", async () => {
+        intro.classList.add("hidden");
+        hub.classList.remove("hidden");
+        backToMenu();
+
+        if (CONFIG.musicFile) {
+          try {
+            await audio.play();
+            btnMusic.textContent = "⏸ Pausar";
+            isPlaying = true;
+          } catch (e) {}
+        }
+      });
+    });
+  </script>
+</body>
+</html>
